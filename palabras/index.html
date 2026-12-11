@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lista de palabras de Panal · Lobulín</title>
+<link rel="icon" href="../icono.png">
+<link rel="stylesheet" href="../estilo.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../icono.png" alt="">Lobulín</a>
+  <nav><a href="../">Inicio</a><a href="../privacidad.html">Privacidad</a><a href="../soporte.html">Soporte</a></nav>
+</header>
+<main>
+<h1>Lista de palabras de Panal</h1>
+<p class="meta">Código fuente publicado según la Mozilla Public License 2.0</p>
+<p>Además de las palabras de cada panal, Panal acepta como «palabras extra» las de una lista derivada de
+<strong>RLA-ES, Recursos Lingüísticos Abiertos del Español</strong>
+(<a href="https://github.com/sbosio/rla-es">github.com/sbosio/rla-es</a>), © Santiago Bosio y colaboradores.
+RLA-ES tiene triple licencia (GPL 3+, LGPL 3+ o MPL 1.1+); Lobulín la usa bajo la
+<a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a>. Aquí está la forma de código fuente de esos ficheros, tal y como
+van en la app. El resto de Lobulín no está bajo esta licencia.</p>
+<table>
+  <tr><th>Fichero</th><th>Qué es</th></tr>
+  <tr><td><a href="HiveAcceptedData.kt">HiveAcceptedData.kt</a></td><td>La lista tal y como se compila en la app</td></tr>
+  <tr><td><a href="panal-aceptadas.txt">panal-aceptadas.txt</a></td><td>La misma lista, una palabra por línea</td></tr>
+  <tr><td><a href="herramientas/rla_expand.py">herramientas/rla_expand.py</a></td><td>Expande los lemas de RLA-ES con sus reglas de afijos</td></tr>
+  <tr><td><a href="herramientas/build_accepted.py">herramientas/build_accepted.py</a></td><td>Normaliza las formas y guarda las que pueden salir en algún panal</td></tr>
+  <tr><td><a href="LICENSE-MPL-2.0.txt">LICENSE-MPL-2.0.txt</a></td><td>El texto de la licencia</td></tr>
+</table>
+<h2>Cómo se genera</h2>
+<p>Se expanden los lemas de <code>ortografia/palabras/RAE</code> y <code>l10n/es_ES</code> de RLA-ES (sin nombres
+propios, locuciones ni verbos anticuados) con sus reglas de afijos. Después se pasan a minúsculas sin tildes (la ñ
+se mantiene) y se guardan las de cuatro letras o más que caben en algún panal. La revisión de RLA-ES usada está en
+la cabecera de <code>HiveAcceptedData.kt</code>. <code>build_accepted.py</code> filtra con la lista de paneles de
+Lobulín (<code>build_wordlist.py</code>), que es propia y no forma parte de esta publicación.</p>
+</main>
+<footer>Lobulín es una app de RovxLab.</footer>
+</body>
+</html>
