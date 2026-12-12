@@ -14,27 +14,40 @@
 </header>
 <main>
 <h1>Lista de palabras de Panal</h1>
-<p class="meta">Código fuente publicado según la Mozilla Public License 2.0</p>
-<p>Además de las palabras de cada panal, Panal acepta como «palabras extra» las de una lista derivada de
-<strong>RLA-ES, Recursos Lingüísticos Abiertos del Español</strong>
-(<a href="https://github.com/sbosio/rla-es">github.com/sbosio/rla-es</a>), © Santiago Bosio y colaboradores.
-RLA-ES tiene triple licencia (GPL 3+, LGPL 3+ o MPL 1.1+); Lobulín la usa bajo la
-<a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a>. Aquí está la forma de código fuente de esos ficheros, tal y como
-van en la app. El resto de Lobulín no está bajo esta licencia.</p>
+<p class="meta">Código fuente publicado según la Mozilla Public License 2.0 y la Creative Commons BY-SA 4.0</p>
+<p>Panal acepta las palabras de una lista derivada de <strong>RLA-ES, Recursos Lingüísticos Abiertos del
+Español</strong> (<a href="https://github.com/sbosio/rla-es">github.com/sbosio/rla-es</a>), © Santiago Bosio y
+colaboradores. RLA-ES tiene triple licencia (GPL 3+, LGPL 3+ o MPL 1.1+); Lobulín la usa bajo la
+<a href="https://mozilla.org/MPL/2.0/">MPL 2.0</a>.</p>
+<p>Para elegir el panal de cada día, Lobulín marca cuáles de esas palabras son comunes con la lista de frecuencias
+<strong>FrequencyWords</strong>, de Hermit Dave
+(<a href="https://github.com/hermitdave/FrequencyWords">github.com/hermitdave/FrequencyWords</a>, sacada de
+OpenSubtitles), bajo la <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. La lista de
+comunes que va en la app se publica bajo esa misma licencia.</p>
+<p>Aquí están esos ficheros tal y como van en la app, y el código que los genera. El resto de Lobulín no está bajo
+estas licencias.</p>
 <table>
   <tr><th>Fichero</th><th>Qué es</th></tr>
-  <tr><td><a href="HiveAcceptedData.kt">HiveAcceptedData.kt</a></td><td>La lista tal y como se compila en la app</td></tr>
-  <tr><td><a href="panal-aceptadas.txt">panal-aceptadas.txt</a></td><td>La misma lista, una palabra por línea</td></tr>
+  <tr><td><a href="HiveWordData.kt">HiveWordData.kt</a></td><td>Las palabras aceptadas, tal y como se compilan en la app (MPL 2.0)</td></tr>
+  <tr><td><a href="panal-palabras.txt">panal-palabras.txt</a></td><td>La misma lista, una familia por línea: la palabra y sus formas</td></tr>
+  <tr><td><a href="HiveCommonData.kt">HiveCommonData.kt</a></td><td>Las familias comunes, tal y como se compilan en la app (CC BY-SA 4.0)</td></tr>
+  <tr><td><a href="panal-comunes.txt">panal-comunes.txt</a></td><td>La misma lista, una familia por línea</td></tr>
   <tr><td><a href="herramientas/rla_expand.py">herramientas/rla_expand.py</a></td><td>Expande los lemas de RLA-ES con sus reglas de afijos</td></tr>
-  <tr><td><a href="herramientas/build_accepted.py">herramientas/build_accepted.py</a></td><td>Normaliza las formas y guarda las que pueden salir en algún panal</td></tr>
-  <tr><td><a href="LICENSE-MPL-2.0.txt">LICENSE-MPL-2.0.txt</a></td><td>El texto de la licencia</td></tr>
+  <tr><td><a href="herramientas/build_wordlist.py">herramientas/build_wordlist.py</a></td><td>Agrupa las formas en familias y genera las dos listas</td></tr>
+  <tr><td><a href="LICENSE-MPL-2.0.txt">LICENSE-MPL-2.0.txt</a></td><td>El texto de la MPL 2.0</td></tr>
 </table>
 <h2>Cómo se genera</h2>
 <p>Se expanden los lemas de <code>ortografia/palabras/RAE</code> y <code>l10n/es_ES</code> de RLA-ES (sin nombres
-propios, locuciones ni verbos anticuados) con sus reglas de afijos. Después se pasan a minúsculas sin tildes (la ñ
-se mantiene) y se guardan las de cuatro letras o más que caben en algún panal. La revisión de RLA-ES usada está en
-la cabecera de <code>HiveAcceptedData.kt</code>. <code>build_accepted.py</code> filtra con la lista de paneles de
-Lobulín (<code>build_wordlist.py</code>), que es propia y no forma parte de esta publicación.</p>
+propios, locuciones ni verbos anticuados) con sus reglas de afijos. Cada palabra se agrupa con todas sus formas
+(conjugaciones, plurales, femenino) en una familia, que en el juego puntúa una sola vez. Después se pasan a
+minúsculas sin tildes (la ñ se mantiene) y se guardan las de cuatro letras o más que caben en algún panal. Las
+comunes son las 5.000 familias que más aparecen en FrequencyWords, sin nombres propios, palabras inglesas ni
+malsonantes. La revisión de RLA-ES usada está en la cabecera de <code>HiveWordData.kt</code>.</p>
+<h2>Versiones anteriores</h2>
+<p>Hasta el 13 de diciembre de 2026, Panal aceptaba como «palabras extra» otra lista derivada de RLA-ES:
+<a href="anterior/HiveAcceptedData.kt">HiveAcceptedData.kt</a>,
+<a href="anterior/panal-aceptadas.txt">panal-aceptadas.txt</a> y
+<a href="anterior/herramientas/build_accepted.py">su herramienta</a>, bajo la MPL 2.0.</p>
 </main>
 <footer>Lobulín es una app de RovxLab.</footer>
 </body>
