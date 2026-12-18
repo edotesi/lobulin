@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lista de palabras de Panal · Lobulín</title>
+<title>Listas de palabras de Panal y Enigma · Lobulín</title>
 <link rel="icon" href="../icono.png?v=2">
 <link rel="stylesheet" href="../estilo.css">
 </head>
@@ -13,7 +13,7 @@
   <nav><a href="../">Inicio</a><a href="../privacidad.html">Privacidad</a><a href="../soporte.html">Soporte</a></nav>
 </header>
 <main>
-<h1>Lista de palabras de Panal</h1>
+<h1>Listas de palabras de Panal y Enigma</h1>
 <p class="meta">Código fuente publicado según la Mozilla Public License 2.0 y la Creative Commons BY-SA 4.0</p>
 <p>Panal acepta las palabras de una lista derivada de <strong>RLA-ES, Recursos Lingüísticos Abiertos del
 Español</strong> (<a href="https://github.com/sbosio/rla-es">github.com/sbosio/rla-es</a>), © Santiago Bosio y
@@ -32,7 +32,8 @@ estas licencias.</p>
   <tr><td><a href="panal-palabras.txt">panal-palabras.txt</a></td><td>La misma lista, una familia por línea: la palabra y sus formas</td></tr>
   <tr><td><a href="HiveCommonData.kt">HiveCommonData.kt</a></td><td>Las familias comunes, tal y como se compilan en la app (CC BY-SA 4.0)</td></tr>
   <tr><td><a href="panal-comunes.txt">panal-comunes.txt</a></td><td>La misma lista, una familia por línea</td></tr>
-  <tr><td><a href="HiddenWordData.kt">HiddenWordData.kt</a></td><td>Las palabras del juego Palabra oculta, sacadas de las comunes de Panal, tal y como se compilan en la app (CC BY-SA 4.0)</td></tr>
+  <tr><td><a href="HiddenWordData.kt">HiddenWordData.kt</a></td><td>Las palabras del juego Enigma, sacadas de las comunes de Panal, tal y como se compilan en la app (CC BY-SA 4.0)</td></tr>
+  <tr><td><a href="HiddenWordReserveData.kt">HiddenWordReserveData.kt</a></td><td>Las palabras de Enigma que solo salen en la práctica (CC BY-SA 4.0)</td></tr>
   <tr><td><a href="herramientas/rla_expand.py">herramientas/rla_expand.py</a></td><td>Expande los lemas de RLA-ES con sus reglas de afijos</td></tr>
   <tr><td><a href="herramientas/build_wordlist.py">herramientas/build_wordlist.py</a></td><td>Agrupa las formas en familias y genera las dos listas</td></tr>
   <tr><td><a href="LICENSE-MPL-2.0.txt">LICENSE-MPL-2.0.txt</a></td><td>El texto de la MPL 2.0</td></tr>
@@ -44,6 +45,24 @@ propios, locuciones ni verbos anticuados) con sus reglas de afijos. Cada palabra
 minúsculas sin tildes (la ñ se mantiene) y se guardan las de cuatro letras o más que caben en algún panal. Las
 comunes son las 5.000 familias que más aparecen en FrequencyWords, sin nombres propios, palabras inglesas ni
 malsonantes. La revisión de RLA-ES usada está en la cabecera de <code>HiveWordData.kt</code>.</p>
+<h2>En catalán: Bresca y Enigma</h2>
+<p>En catalán, Panal se llama Bresca. Sus palabras salen del <strong>catalán del Wikcionario en inglés</strong>
+(<a href="https://en.wiktionary.org">en.wiktionary.org</a>), obra de quienes lo escriben, en el extracto de
+<a href="https://kaikki.org/dictionary/Catalan/">kaikki.org</a> del 30 de octubre de 2026, hecho con Wiktextract (Tatu Ylonen,
+«Wiktextract: Wiktionary as Machine-Readable Structured Data», LREC 2022, págs. 1317-1325). Lobulín usa el Wikcionario bajo la
+<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>, y estas listas, que son una obra derivada y
+tienen cambios (selección, formas añadidas y palabras que faltaban), se publican bajo esa misma licencia. Las comunes salen de
+FrequencyWords en catalán, como las castellanas.</p>
+<table>
+  <tr><th>Fichero</th><th>Qué es</th></tr>
+  <tr><td><a href="HiveWordDataCa.kt">HiveWordDataCa.kt</a></td><td>Las palabras aceptadas en catalán, tal y como se compilan en la app (CC BY-SA 4.0)</td></tr>
+  <tr><td><a href="bresca-palabras.txt">bresca-palabras.txt</a></td><td>La misma lista, una familia por línea: la palabra y sus formas</td></tr>
+  <tr><td><a href="HiveCommonDataCa.kt">HiveCommonDataCa.kt</a></td><td>Las familias comunes (CC BY-SA 4.0)</td></tr>
+  <tr><td><a href="bresca-comunes.txt">bresca-comunes.txt</a></td><td>La misma lista, una familia por línea</td></tr>
+  <tr><td><a href="HiddenWordDataCa.kt">HiddenWordDataCa.kt</a></td><td>Las palabras de Enigma en catalán, sacadas de las comunes (CC BY-SA 4.0)</td></tr>
+  <tr><td><a href="HiddenWordReserveDataCa.kt">HiddenWordReserveDataCa.kt</a></td><td>Las que solo salen en la práctica (CC BY-SA 4.0)</td></tr>
+  <tr><td><a href="herramientas/build_wordlist_ca.py">herramientas/build_wordlist_ca.py</a></td><td>Agrupa las formas en familias y genera las dos listas de Bresca</td></tr>
+</table>
 <h2>Versiones anteriores</h2>
 <p>Los panales anteriores a esta lista aceptan como «palabras extra» otra lista derivada de RLA-ES, que la app
 conserva:
